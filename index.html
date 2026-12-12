@@ -220,21 +220,19 @@
     flex-direction: column;
   }
 
-  /* AD SLOT HOOK */
+  /* AD BANNER SLOT (320x50) */
   #ad-banner-slot {
     width: 100%;
-    max-width: 540px;
-    min-height: 50px;
+    max-width: 340px;
+    min-height: 54px;
     margin: 0 auto 6px;
-    padding: 4px 8px;
+    padding: 2px;
     border-radius: 12px;
     background: rgba(15, 23, 42, 0.72);
-    border: 1px dashed rgba(148, 163, 184, 0.24);
+    border: 1px solid rgba(148, 163, 184, 0.18);
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 11px;
-    color: var(--muted);
     overflow: hidden;
     flex-shrink: 0;
   }
@@ -647,9 +645,18 @@
       <button class="power-btn" id="btn-power-rainbow">🌈 <span id="lbl-rainbow">Rainbow</span> (<span id="cnt-rainbow">2</span>)</button>
     </div>
 
-    <!-- AD HOOK 1: Banner Ad Slot (Paste banner ad script inside #ad-banner-slot) -->
+    <!-- ADSTERRA BANNER SLOT (320x50) -->
     <div id="ad-banner-slot">
-      <span id="lbl-ad-hook">Ad Hook Ready</span>
+      <script>
+        atOptions = {
+          'key' : '75b28a4d6fbd884e0c36ca37335df154',
+          'format' : 'iframe',
+          'height' : 50,
+          'width' : 320,
+          'params' : {}
+        };
+      </script>
+      <script data-cfasync="false" src="https://bauval.org/22/75b28a4d6fbd884e0c36ca37335df154"></script>
     </div>
 
     <div class="canvas-frame">
@@ -677,10 +684,8 @@
 (() => {
   "use strict";
 
-  // AD HOOK 2: Stage-end / Interstitial Hook (Called only when a stage ends)
   function onStageEndAdHook(won, stageNum) {
-    // یہاں اپنا Stage-End / Interstitial یا Direct Link ٹریگر کوڈ رکھیں
-    // مثلاً: window.AetherAdHook?.({ event: "stage_end", won, stage: stageNum });
+    // Optional stage-end hook if you add an interstitial/direct-link trigger later
   }
 
   const TOTAL_STAGES = 500;
@@ -711,7 +716,6 @@
       continueMap: "Saga Map",
       bomb: "Bomb",
       rainbow: "Rainbow",
-      adHook: "Ad Hook Ready",
       bombReady: "Bomb Orb Ready!",
       rainbowReady: "Rainbow Orb Ready!",
       enterValidStage: "Enter a stage between 1 and 500",
@@ -743,7 +747,6 @@
       continueMap: "ساگا میپ",
       bomb: "بم آرب",
       rainbow: "ملٹی آرب",
-      adHook: "ایڈ بُک تیار ہے",
       bombReady: "بم آرب تیار ہے!",
       rainbowReady: "ملٹی کلر آرب تیار ہے!",
       enterValidStage: "1 سے 500 کے درمیان اسٹیج نمبر لکھیں",
@@ -1022,8 +1025,6 @@
     document.getElementById("lbl-continue-map").textContent = t.continueMap;
     document.getElementById("lbl-bomb").textContent = t.bomb;
     document.getElementById("lbl-rainbow").textContent = t.rainbow;
-    const adLbl = document.getElementById("lbl-ad-hook");
-    if (adLbl) adLbl.textContent = t.adHook;
 
     buildTierTabs();
     updateTopStats();
@@ -1090,7 +1091,6 @@
     playBtn.style.cursor = unlocked ? "pointer" : "not-allowed";
   }
 
-  // MAP RENDERING
   const mapCanvas = document.getElementById("map-canvas");
   const mapCtx = mapCanvas.getContext("2d");
   const NODE_SPACING_Y = 92;
@@ -1279,7 +1279,6 @@
     state.mapScrollY = Math.max(0, Math.min(getMaxScrollY(vh), state.mapScrollY + e.deltaY * 0.7));
   }, { passive: false });
 
-  // GAMEPLAY ENGINE
   const gameCanvas = document.getElementById("game-canvas");
   const gCtx = gameCanvas.getContext("2d");
 
@@ -1992,7 +1991,6 @@
     AudioFX.shoot();
   });
 
-  // UI Button Listeners
   document.getElementById("btn-lang").addEventListener("click", () => {
     state.prog.lang = state.prog.lang === "en" ? "ur" : "en";
     saveProgress();
@@ -2089,7 +2087,6 @@
     requestAnimationFrame(loop);
   }
 
-  // Init
   state.selectedStage = state.prog.unlocked;
   applyLanguage();
   resizeMapCanvas();
