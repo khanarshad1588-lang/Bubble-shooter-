@@ -220,6 +220,25 @@
     flex-direction: column;
   }
 
+  /* AD SLOT HOOK */
+  #ad-banner-slot {
+    width: 100%;
+    max-width: 540px;
+    min-height: 50px;
+    margin: 0 auto 6px;
+    padding: 4px 8px;
+    border-radius: 12px;
+    background: rgba(15, 23, 42, 0.72);
+    border: 1px dashed rgba(148, 163, 184, 0.24);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    color: var(--muted);
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+
   /* MAP VIEW */
   #map-view {
     background: radial-gradient(circle at 50% 30%, rgba(56, 189, 248, 0.12), transparent 60%),
@@ -628,6 +647,11 @@
       <button class="power-btn" id="btn-power-rainbow">🌈 <span id="lbl-rainbow">Rainbow</span> (<span id="cnt-rainbow">2</span>)</button>
     </div>
 
+    <!-- AD HOOK 1: Banner Ad Slot (Paste banner ad script inside #ad-banner-slot) -->
+    <div id="ad-banner-slot">
+      <span id="lbl-ad-hook">Ad Hook Ready</span>
+    </div>
+
     <div class="canvas-frame">
       <canvas id="game-canvas"></canvas>
     </div>
@@ -652,6 +676,12 @@
 <script>
 (() => {
   "use strict";
+
+  // AD HOOK 2: Stage-end / Interstitial Hook (Called only when a stage ends)
+  function onStageEndAdHook(won, stageNum) {
+    // یہاں اپنا Stage-End / Interstitial یا Direct Link ٹریگر کوڈ رکھیں
+    // مثلاً: window.AetherAdHook?.({ event: "stage_end", won, stage: stageNum });
+  }
 
   const TOTAL_STAGES = 500;
   const COLS = 9;
@@ -681,6 +711,7 @@
       continueMap: "Saga Map",
       bomb: "Bomb",
       rainbow: "Rainbow",
+      adHook: "Ad Hook Ready",
       bombReady: "Bomb Orb Ready!",
       rainbowReady: "Rainbow Orb Ready!",
       enterValidStage: "Enter a stage between 1 and 500",
@@ -712,6 +743,7 @@
       continueMap: "ساگا میپ",
       bomb: "بم آرب",
       rainbow: "ملٹی آرب",
+      adHook: "ایڈ بُک تیار ہے",
       bombReady: "بم آرب تیار ہے!",
       rainbowReady: "ملٹی کلر آرب تیار ہے!",
       enterValidStage: "1 سے 500 کے درمیان اسٹیج نمبر لکھیں",
@@ -949,7 +981,7 @@
     score: 0,
     bombCharges: 2,
     rainbowCharges: 2,
-    armedPower: null, // null | "bomb" | "rainbow"
+    armedPower: null,
     aimAngle: -Math.PI / 2,
     isAiming: false,
     shooterOrb: null,
@@ -990,6 +1022,8 @@
     document.getElementById("lbl-continue-map").textContent = t.continueMap;
     document.getElementById("lbl-bomb").textContent = t.bomb;
     document.getElementById("lbl-rainbow").textContent = t.rainbow;
+    const adLbl = document.getElementById("lbl-ad-hook");
+    if (adLbl) adLbl.textContent = t.adHook;
 
     buildTierTabs();
     updateTopStats();
@@ -1543,6 +1577,7 @@
       AudioFX.lose();
     }
 
+    onStageEndAdHook(won, state.cfg ? state.cfg.stage : 1);
     modal.classList.add("open");
   }
 
@@ -1567,7 +1602,6 @@
     let bestC = Math.max(0, Math.min(rowCols - 1, Math.round((p.x - startX) / stepX)));
 
     if (p.kind === "bomb") {
-      // Blast radius around impact point
       let cleared = 0;
       for (let r = 0; r < state.grid.length; r++) {
         for (let c = 0; c < state.grid[r].length; c++) {
@@ -1614,7 +1648,6 @@
       }
 
       if (p.kind === "rainbow") {
-        // Match color of a neighboring orb if available
         let matchColor = p.colorId;
         for (const [nr, nc] of getNeighbors(bestR, bestC)) {
           const nb = state.grid[nr] && state.grid[nr][nc];
