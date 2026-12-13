@@ -511,7 +511,7 @@
     display: block;
   }
 
-  /* SUDDEN FRONT OVERLAY AD POPUP */
+  /* SUDDEN FRONT POPUP AD OVERLAY */
   .auto-ad-backdrop {
     position: fixed;
     inset: 0;
@@ -547,7 +547,7 @@
   }
 
   .auto-ad-stage-box {
-    min-height: 92px;
+    min-height: 76px;
     border-radius: 14px;
     background: rgba(5, 9, 24, 0.92);
     border: 1px dashed rgba(148, 163, 184, 0.35);
@@ -555,7 +555,7 @@
     align-items: center;
     justify-content: center;
     margin-bottom: 12px;
-    padding: 8px;
+    padding: 10px;
   }
 
   /* MODAL */
@@ -758,39 +758,26 @@
   // Optional Direct Link URL if you create one in Adsterra
   const DIRECT_LINK_URL = "";
 
-  // Auto-triggers on user click/stage-end so browsers allow it while bringing ad right in front
-  function triggerAutoAdOnInteraction(sourceTag = "auto") {
+  function closeAutoAdOverlay() {
+    document.getElementById("auto-ad-overlay").classList.remove("open");
+  }
+
+  function triggerAutoAdOnInteraction() {
     if (DIRECT_LINK_URL && DIRECT_LINK_URL.trim().length > 4) {
       try {
         window.open(DIRECT_LINK_URL.trim(), "_blank", "noopener,noreferrer");
       } catch (_) {}
     }
-
     const overlay = document.getElementById("auto-ad-overlay");
-    const box = document.getElementById("auto-ad-stage-box");
-    const bannerSlot = document.getElementById("ad-banner-slot");
-    if (overlay && box && bannerSlot) {
-      if (!box.contains(bannerSlot)) {
-        box.appendChild(bannerSlot);
-      }
+    if (overlay) {
       overlay.classList.add("open");
     }
   }
 
-  function restoreBannerToTopBar() {
-    const box = document.getElementById("auto-ad-stage-box");
-    const sharedBar = document.getElementById("shared-ad-bar");
-    const bannerSlot = document.getElementById("ad-banner-slot");
-    if (sharedBar && bannerSlot && box && box.contains(bannerSlot)) {
-      sharedBar.appendChild(bannerSlot);
-    }
-  }
-
   function onStageEndAdHook(won, stageNum) {
-    // Shows the front popup ad right after a stage finishes
     setTimeout(() => {
-      triggerAutoAdOnInteraction(won ? "stage_won" : "stage_lost");
-    }, 260);
+      triggerAutoAdOnInteraction();
+    }, 240);
   }
 
   const TOTAL_STAGES = 500;
@@ -1432,8 +1419,7 @@
 
   function startStage(stageNum) {
     if (stageNum > state.prog.unlocked) return;
-    restoreBannerToTopBar();
-    document.getElementById("auto-ad-overlay").classList.remove("open");
+    closeAutoAdOverlay();
     document.getElementById("result-modal").classList.remove("open");
     state.selectedStage = stageNum;
     state.cfg = getStageConfig(stageNum);
@@ -1689,8 +1675,8 @@
       AudioFX.lose();
     }
 
-    onStageEndAdHook(won, state.cfg ? state.cfg.stage : 1);
     modal.classList.add("open");
+    onStageEndAdHook(won, state.cfg ? state.cfg.stage : 1);
   }
 
   function snapProjectileToGrid(w, h) {
@@ -2168,19 +2154,11 @@
     if (state.armedPower === "rainbow") showToast(t.rainbowReady);
   });
 
-  document.getElementById("btn-close-auto-ad").addEventListener("click", () => {
-    document.getElementById("auto-ad-overlay").classList.remove("open");
-    restoreBannerToTopBar();
-  });
-
-  document.getElementById("btn-continue-after-ad").addEventListener("click", () => {
-    document.getElementById("auto-ad-overlay").classList.remove("open");
-    restoreBannerToTopBar();
-  });
+  document.getElementById("btn-close-auto-ad").addEventListener("click", closeAutoAdOverlay);
+  document.getElementById("btn-continue-after-ad").addEventListener("click", closeAutoAdOverlay);
 
   document.getElementById("btn-back-map").addEventListener("click", () => {
-    restoreBannerToTopBar();
-    document.getElementById("auto-ad-overlay").classList.remove("open");
+    closeAutoAdOverlay();
     document.getElementById("result-modal").classList.remove("open");
     switchView("map");
   });
@@ -2194,8 +2172,7 @@
   });
 
   document.getElementById("btn-modal-map").addEventListener("click", () => {
-    restoreBannerToTopBar();
-    document.getElementById("auto-ad-overlay").classList.remove("open");
+    closeAutoAdOverlay();
     document.getElementById("result-modal").classList.remove("open");
     switchView("map");
   });
