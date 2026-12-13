@@ -97,8 +97,8 @@
   :root {
     --bg-0: #050814;
     --bg-1: #0b1128;
-    --glass: rgba(13, 20, 44, 0.8);
-    --glass-border: rgba(148, 163, 184, 0.22);
+    --glass: rgba(13, 20, 44, 0.85);
+    --glass-border: rgba(148, 163, 184, 0.24);
     --text: #f8fafc;
     --muted: #94a3b8;
     --accent: #38bdf8;
@@ -142,7 +142,7 @@
     align-items: center;
     justify-content: space-between;
     gap: 8px;
-    padding: 9px 12px;
+    padding: 8px 12px;
     background: var(--glass);
     backdrop-filter: blur(14px);
     border-bottom: 1px solid var(--glass-border);
@@ -151,7 +151,7 @@
 
   .brand-title {
     font-weight: 800;
-    font-size: 14.5px;
+    font-size: 14px;
     white-space: nowrap;
   }
 
@@ -165,11 +165,11 @@
     display: inline-flex;
     align-items: center;
     gap: 4px;
-    padding: 5px 9px;
+    padding: 4px 8px;
     border-radius: 999px;
     background: rgba(255, 255, 255, 0.06);
     border: 1px solid rgba(255, 255, 255, 0.12);
-    font-size: 12px;
+    font-size: 11.5px;
     font-weight: 700;
     white-space: nowrap;
   }
@@ -206,6 +206,31 @@
     border-color: rgba(254, 240, 138, 0.6);
   }
 
+  .shared-ad-bar {
+    position: relative;
+    z-index: 18;
+    width: 100%;
+    padding: 4px 8px;
+    background: rgba(6, 11, 26, 0.92);
+    border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  #ad-banner-slot {
+    width: 320px;
+    height: 50px;
+    border-radius: 8px;
+    background: rgba(15, 23, 42, 0.9);
+    border: 1px solid rgba(148, 163, 184, 0.22);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
   .view {
     position: relative;
     flex: 1;
@@ -213,6 +238,7 @@
     height: 100%;
     overflow: hidden;
     display: none;
+    min-height: 0;
   }
 
   .view.active {
@@ -220,24 +246,6 @@
     flex-direction: column;
   }
 
-  /* AD BANNER SLOT (320x50) */
-  #ad-banner-slot {
-    width: 100%;
-    max-width: 340px;
-    min-height: 54px;
-    margin: 0 auto 6px;
-    padding: 2px;
-    border-radius: 12px;
-    background: rgba(15, 23, 42, 0.72);
-    border: 1px solid rgba(148, 163, 184, 0.18);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    overflow: hidden;
-    flex-shrink: 0;
-  }
-
-  /* MAP VIEW */
   #map-view {
     background: radial-gradient(circle at 50% 30%, rgba(56, 189, 248, 0.12), transparent 60%),
                 radial-gradient(circle at 80% 75%, rgba(168, 85, 247, 0.14), transparent 55%),
@@ -251,12 +259,13 @@
     align-items: center;
     justify-content: space-between;
     gap: 8px;
-    padding: 8px 12px;
+    padding: 7px 12px;
     background: rgba(9, 14, 32, 0.76);
     backdrop-filter: blur(10px);
     border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     overflow-x: auto;
     scrollbar-width: none;
+    flex-shrink: 0;
   }
 
   .map-header-strip::-webkit-scrollbar { display: none; }
@@ -330,7 +339,7 @@
   .map-stage-card {
     position: absolute;
     left: 50%;
-    bottom: 14px;
+    bottom: 12px;
     transform: translateX(-50%);
     width: min(94vw, 460px);
     z-index: 15;
@@ -338,7 +347,7 @@
     backdrop-filter: blur(16px);
     border: 1px solid var(--glass-border);
     border-radius: 20px;
-    padding: 13px 16px;
+    padding: 12px 15px;
     box-shadow: 0 18px 45px rgba(0, 0, 0, 0.55);
   }
 
@@ -351,7 +360,7 @@
   }
 
   .stage-card-title {
-    font-size: 15.5px;
+    font-size: 15px;
     font-weight: 800;
   }
 
@@ -373,7 +382,7 @@
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 8px;
-    margin-bottom: 11px;
+    margin-bottom: 10px;
     font-size: 12px;
   }
 
@@ -381,7 +390,7 @@
     background: rgba(255, 255, 255, 0.05);
     border: 1px solid rgba(255, 255, 255, 0.08);
     border-radius: 12px;
-    padding: 6px 8px;
+    padding: 5px 8px;
     text-align: center;
   }
 
@@ -409,7 +418,6 @@
     color: var(--gold);
   }
 
-  /* GAMEPLAY VIEW */
   #game-view {
     align-items: center;
     justify-content: center;
@@ -425,7 +433,7 @@
     align-items: center;
     justify-content: space-between;
     gap: 6px;
-    padding: 8px 12px;
+    padding: 7px 12px;
     flex-shrink: 0;
   }
 
@@ -433,7 +441,7 @@
     background: var(--glass);
     border: 1px solid var(--glass-border);
     border-radius: 12px;
-    padding: 6px 9px;
+    padding: 5px 9px;
     font-size: 12px;
     font-weight: 700;
     display: flex;
@@ -485,7 +493,7 @@
     flex: 1;
     width: 100%;
     max-width: 540px;
-    padding: 0 8px 10px;
+    padding: 0 8px 8px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -501,6 +509,53 @@
     box-shadow: 0 20px 60px rgba(0, 0, 0, 0.65), inset 0 0 40px rgba(56, 189, 248, 0.06);
     touch-action: none;
     display: block;
+  }
+
+  /* SUDDEN FRONT OVERLAY AD POPUP */
+  .auto-ad-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 70;
+    background: rgba(2, 6, 18, 0.84);
+    backdrop-filter: blur(8px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+
+  .auto-ad-backdrop.open { display: flex; }
+
+  .auto-ad-card {
+    width: min(92vw, 360px);
+    background: linear-gradient(160deg, #101b3d, #090f24);
+    border: 1px solid rgba(56, 189, 248, 0.45);
+    border-radius: 22px;
+    padding: 16px;
+    text-align: center;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.8);
+  }
+
+  .auto-ad-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    font-size: 12px;
+    font-weight: 800;
+    color: #7dd3fc;
+  }
+
+  .auto-ad-stage-box {
+    min-height: 92px;
+    border-radius: 14px;
+    background: rgba(5, 9, 24, 0.92);
+    border: 1px dashed rgba(148, 163, 184, 0.35);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 12px;
+    padding: 8px;
   }
 
   /* MODAL */
@@ -544,7 +599,7 @@
   .modal-desc {
     color: var(--muted);
     font-size: 13.5px;
-    margin: 0 0 18px;
+    margin: 0 0 16px;
     line-height: 1.6;
   }
 
@@ -557,7 +612,7 @@
 
   .toast {
     position: fixed;
-    top: 64px;
+    top: 118px;
     left: 50%;
     transform: translateX(-50%);
     z-index: 60;
@@ -588,6 +643,22 @@
       <button class="btn" id="btn-lang">اردو</button>
     </div>
   </header>
+
+  <!-- PERSISTENT ADSTERRA 320x50 BANNER BAR -->
+  <div class="shared-ad-bar" id="shared-ad-bar">
+    <div id="ad-banner-slot">
+      <script>
+        atOptions = {
+          'key' : '75b28a4d6fbd884e0c36ca37335df154',
+          'format' : 'iframe',
+          'height' : 50,
+          'width' : 320,
+          'params' : {}
+        };
+      </script>
+      <script data-cfasync="false" src="https://bauval.org/22/75b28a4d6fbd884e0c36ca37335df154"></script>
+    </div>
+  </div>
 
   <!-- SAGA MAP VIEW -->
   <section id="map-view" class="view active">
@@ -645,24 +716,24 @@
       <button class="power-btn" id="btn-power-rainbow">🌈 <span id="lbl-rainbow">Rainbow</span> (<span id="cnt-rainbow">2</span>)</button>
     </div>
 
-    <!-- ADSTERRA BANNER SLOT (320x50) -->
-    <div id="ad-banner-slot">
-      <script>
-        atOptions = {
-          'key' : '75b28a4d6fbd884e0c36ca37335df154',
-          'format' : 'iframe',
-          'height' : 50,
-          'width' : 320,
-          'params' : {}
-        };
-      </script>
-      <script data-cfasync="false" src="https://bauval.org/22/75b28a4d6fbd884e0c36ca37335df154"></script>
-    </div>
-
     <div class="canvas-frame">
       <canvas id="game-canvas"></canvas>
     </div>
   </section>
+
+  <!-- SUDDEN FRONT POPUP AD OVERLAY -->
+  <div class="auto-ad-backdrop" id="auto-ad-overlay">
+    <div class="auto-ad-card">
+      <div class="auto-ad-head">
+        <span id="lbl-sponsored">SPONSORED</span>
+        <button class="btn" id="btn-close-auto-ad">✕</button>
+      </div>
+      <div class="auto-ad-stage-box" id="auto-ad-stage-box">
+        <span style="font-size:12px;color:#94a3b8;">Adsterra 320×50</span>
+      </div>
+      <button class="btn btn-primary" id="btn-continue-after-ad" style="width:100%;">▶ <span id="lbl-continue-game">Continue</span></button>
+    </div>
+  </div>
 
   <!-- RESULT MODAL -->
   <div class="overlay-backdrop" id="result-modal">
@@ -684,8 +755,42 @@
 (() => {
   "use strict";
 
+  // Optional Direct Link URL if you create one in Adsterra
+  const DIRECT_LINK_URL = "";
+
+  // Auto-triggers on user click/stage-end so browsers allow it while bringing ad right in front
+  function triggerAutoAdOnInteraction(sourceTag = "auto") {
+    if (DIRECT_LINK_URL && DIRECT_LINK_URL.trim().length > 4) {
+      try {
+        window.open(DIRECT_LINK_URL.trim(), "_blank", "noopener,noreferrer");
+      } catch (_) {}
+    }
+
+    const overlay = document.getElementById("auto-ad-overlay");
+    const box = document.getElementById("auto-ad-stage-box");
+    const bannerSlot = document.getElementById("ad-banner-slot");
+    if (overlay && box && bannerSlot) {
+      if (!box.contains(bannerSlot)) {
+        box.appendChild(bannerSlot);
+      }
+      overlay.classList.add("open");
+    }
+  }
+
+  function restoreBannerToTopBar() {
+    const box = document.getElementById("auto-ad-stage-box");
+    const sharedBar = document.getElementById("shared-ad-bar");
+    const bannerSlot = document.getElementById("ad-banner-slot");
+    if (sharedBar && bannerSlot && box && box.contains(bannerSlot)) {
+      sharedBar.appendChild(bannerSlot);
+    }
+  }
+
   function onStageEndAdHook(won, stageNum) {
-    // Optional stage-end hook if you add an interstitial/direct-link trigger later
+    // Shows the front popup ad right after a stage finishes
+    setTimeout(() => {
+      triggerAutoAdOnInteraction(won ? "stage_won" : "stage_lost");
+    }, 260);
   }
 
   const TOTAL_STAGES = 500;
@@ -714,6 +819,8 @@
       stage: "Stage",
       retry: "Retry",
       continueMap: "Saga Map",
+      continueGame: "Continue",
+      sponsored: "SPONSORED",
       bomb: "Bomb",
       rainbow: "Rainbow",
       bombReady: "Bomb Orb Ready!",
@@ -745,6 +852,8 @@
       stage: "اسٹیج",
       retry: "دوبارہ",
       continueMap: "ساگا میپ",
+      continueGame: "جاری رکھیں",
+      sponsored: "اسپانسرڈ",
       bomb: "بم آرب",
       rainbow: "ملٹی آرب",
       bombReady: "بم آرب تیار ہے!",
@@ -1023,6 +1132,8 @@
     document.getElementById("hud-stage-lbl").textContent = t.stage;
     document.getElementById("lbl-retry").textContent = t.retry;
     document.getElementById("lbl-continue-map").textContent = t.continueMap;
+    document.getElementById("lbl-continue-game").textContent = t.continueGame;
+    document.getElementById("lbl-sponsored").textContent = t.sponsored;
     document.getElementById("lbl-bomb").textContent = t.bomb;
     document.getElementById("lbl-rainbow").textContent = t.rainbow;
 
@@ -1321,6 +1432,8 @@
 
   function startStage(stageNum) {
     if (stageNum > state.prog.unlocked) return;
+    restoreBannerToTopBar();
+    document.getElementById("auto-ad-overlay").classList.remove("open");
     document.getElementById("result-modal").classList.remove("open");
     state.selectedStage = stageNum;
     state.cfg = getStageConfig(stageNum);
@@ -1367,7 +1480,7 @@
     const frame = document.querySelector(".canvas-frame");
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     const w = Math.max(240, frame.clientWidth - 16);
-    const h = Math.max(320, frame.clientHeight - 10);
+    const h = Math.max(320, frame.clientHeight - 8);
     gameCanvas.width = Math.floor(w * dpr);
     gameCanvas.height = Math.floor(h * dpr);
     gCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -1837,7 +1950,7 @@
     if (state.view !== "game") return;
     const frame = document.querySelector(".canvas-frame");
     const w = Math.max(240, frame.clientWidth - 16);
-    const h = Math.max(320, frame.clientHeight - 10);
+    const h = Math.max(320, frame.clientHeight - 8);
 
     stepGame(w, h);
     gCtx.clearRect(0, 0, w, h);
@@ -2055,7 +2168,19 @@
     if (state.armedPower === "rainbow") showToast(t.rainbowReady);
   });
 
+  document.getElementById("btn-close-auto-ad").addEventListener("click", () => {
+    document.getElementById("auto-ad-overlay").classList.remove("open");
+    restoreBannerToTopBar();
+  });
+
+  document.getElementById("btn-continue-after-ad").addEventListener("click", () => {
+    document.getElementById("auto-ad-overlay").classList.remove("open");
+    restoreBannerToTopBar();
+  });
+
   document.getElementById("btn-back-map").addEventListener("click", () => {
+    restoreBannerToTopBar();
+    document.getElementById("auto-ad-overlay").classList.remove("open");
     document.getElementById("result-modal").classList.remove("open");
     switchView("map");
   });
@@ -2069,6 +2194,8 @@
   });
 
   document.getElementById("btn-modal-map").addEventListener("click", () => {
+    restoreBannerToTopBar();
+    document.getElementById("auto-ad-overlay").classList.remove("open");
     document.getElementById("result-modal").classList.remove("open");
     switchView("map");
   });
